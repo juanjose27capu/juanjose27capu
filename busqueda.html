@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NOCTURNA | Catálogo Curado de Vida Nocturna</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-secondary-fixed": "#410001",
+          "bg-deep": "#181816",
+          "surface-dim": "#131312",
+          "on-primary": "#640035",
+          "on-secondary-container": "#ff9a8d",
+          "on-primary-container": "#58002e",
+          "on-tertiary-container": "#530047",
+          "error-container": "#93000a",
+          "surface-bright": "#393937",
+          "inverse-surface": "#e5e2df",
+          "on-surface-variant": "#e0bec7",
+          "error": "#ffb4ab",
+          "tertiary-container": "#f148d2",
+          "border-neon-subtle": "rgba(242, 61, 145, 0.18)",
+          "glass-surface": "rgba(38, 38, 36, 0.65)",
+          "inverse-primary": "#b90067",
+          "outline-variant": "#594048",
+          "on-background": "#e5e2df",
+          "surface-container-lowest": "#0e0e0d",
+          "background": "#131312",
+          "surface-tint": "#ffb0ca",
+          "surface-variant": "#353533",
+          "on-tertiary": "#5e0051",
+          "secondary-container": "#900c0c",
+          "primary-fixed-dim": "#ffb0ca",
+          "secondary-fixed": "#ffdad5",
+          "bg-surface": "#1F1F1D",
+          "primary": "#ffb0ca",
+          "on-error-container": "#ffdad6",
+          "tertiary": "#ffade6",
+          "secondary": "#ffb4aa",
+          "on-tertiary-fixed": "#3a0031",
+          "on-primary-fixed": "#3e001f",
+          "primary-container": "#ff489b",
+          "primary-fixed": "#ffd9e3",
+          "border-neon-active": "rgba(217, 48, 189, 0.4)",
+          "on-tertiary-fixed-variant": "#850073",
+          "surface-container-highest": "#353533",
+          "on-primary-fixed-variant": "#8d004d",
+          "bg-base": "#262624",
+          "accent-neon": "#D930BD",
+          "on-error": "#690005",
+          "on-secondary": "#690003",
+          "on-surface": "#e5e2df",
+          "surface-container": "#20201e",
+          "surface-container-low": "#1c1c1a",
+          "surface": "#131312",
+          "tertiary-fixed": "#ffd7ef",
+          "outline": "#a78991",
+          "tertiary-fixed-dim": "#ffade6",
+          "inverse-on-surface": "#31302e",
+          "surface-container-high": "#2a2a28",
+          "highlight-gold": "#F2C335",
+          "secondary-fixed-dim": "#ffb4aa",
+          "on-secondary-fixed-variant": "#900c0c",
+          "carbon": "#262624",
+          "intensePink": "#F23D91",
+          "neonMagenta": "#D930BD",
+          "goldYellow": "#F2C335",
+          "coralAccent": "#F25749"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "gutter": "1.25rem",
+          "space-xs": "0.25rem",
+          "gutter-desktop": "2rem",
+          "space-xl": "2.5rem",
+          "margin": "1rem",
+          "space-lg": "1.5rem",
+          "margin-desktop": "3rem",
+          "space-md": "1rem"
+        },
+        "fontFamily": {
+          "display": ["'Fredoka'", "sans-serif"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "display-hero-mobile": ["Plus Jakarta Sans"],
+          "title-md": ["Plus Jakarta Sans"],
+          "display-hero": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+          "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+          "display-hero-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+          "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+          "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+          "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+          "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+          "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+          "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  @layer base {
+    html {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #262624;
+      color: #e5e2df;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+    }
+  }
+
+  .font-vaporwave-3d {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+    text-shadow: 
+      2px 2px 0px #F2C335,
+      4px 4px 0px #F25749,
+      6px 6px 0px #F23D91,
+      8px 8px 0px #D930BD,
+      10px 10px 0px #06b6d4;
+  }
+
+  .font-vaporwave-subtle {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 800;
+    color: #FFFFFF;
+    text-shadow: 
+      1.5px 1.5px 0px #F2C335,
+      3px 3px 0px #F25749,
+      4.5px 4.5px 0px #D930BD;
+  }
+
+  .font-display-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .liquid-glass {
+    background: rgba(38, 38, 36, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(217, 48, 189, 0.28);
+    box-shadow: 0 16px 36px 0 rgba(18, 18, 16, 0.75), inset 0 1px 1px 0 rgba(242, 195, 53, 0.12);
+  }
+
+  .liquid-glass-card {
+    background: rgba(38, 38, 36, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(217, 48, 189, 0.32);
+    box-shadow: 0 12px 30px -4px rgba(10, 10, 9, 0.7);
+    transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .liquid-glass-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #D930BD;
+    box-shadow: 0 0 25px rgba(217, 48, 189, 0.5), 0 0 10px rgba(242, 61, 145, 0.35);
+  }
+
+  .ambient-glow-1 {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(217, 48, 189, 0.18) 0%, rgba(38, 38, 36, 0.05) 60%, transparent 80%);
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ambient-glow-2 {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(242, 61, 145, 0.16) 0%, rgba(242, 87, 73, 0.08) 50%, transparent 80%);
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .h-catalog-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+  .h-catalog-scroll::-webkit-scrollbar-track {
+    background: rgba(38, 38, 36, 0.85);
+    border-radius: 9999px;
+  }
+  .h-catalog-scroll::-webkit-scrollbar-thumb {
+    background: rgba(217, 48, 189, 0.45);
+    border-radius: 9999px;
+    border: 2px solid #262624;
+  }
+  .h-catalog-scroll::-webkit-scrollbar-thumb:hover {
+    background: #F23D91;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeInUp {
+    animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+</style>
+<meta content="web_standard" name="shell-type"/>
+</head>
+<body class="bg-[#262624] text-slate-100 min-h-screen relative selection:bg-intensePink selection:text-white font-sans antialiased">
+<!-- Luces decorativas de fondo -->
+<div class="ambient-glow-1 top-[-80px] left-[15%]"></div>
+<div class="ambient-glow-2 top-[35%] right-[-100px]"></div>
+<div class="relative z-10 flex flex-col min-h-screen">
+<!-- HEADER & NAV BAR -->
+<header class="fixed top-0 left-0 right-0 z-50 w-full px-6 py-4">
+<div class="h-16 max-w-7xl mx-auto liquid-glass rounded-2xl px-6 flex items-center justify-between border-[#D930BD]/30 shadow-2xl">
+<!-- Logo con tipografía 3D de la imagen -->
+<a class="flex items-center gap-3 cursor-pointer group" data-path="catalogo-interactivo" href="#">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-intensePink via-neonMagenta to-coralAccent flex items-center justify-center shadow-lg shadow-neonMagenta/40 group-hover:scale-105 transition-transform duration-300 border border-goldYellow/30">
+<i class="w-5 h-5 text-goldYellow" data-lucide="moon-star"></i>
+</div>
+<div>
+<span class="font-vaporwave-3d text-2xl tracking-wider block leading-none">NOCTURNA</span>
+<span class="block text-[10px] tracking-widest uppercase font-semibold text-slate-400 mt-1">Guía Nocturna Curada</span>
+</div>
+</a>
+<!-- Navegación de Secciones Principales (Catálogo vs Búsqueda Avanzada) -->
+<nav class="hidden md:flex items-center gap-2" data-active-classes="bg-intensePink text-white shadow-[0_0_15px_rgba(242,61,145,0.4)] border-intensePink">
+<a class="px-3.5 py-1.5 rounded-xl font-body-md text-label-md border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 transition-all" data-path="catalogo-interactivo" href="#">
+        Catálogo
+      </a>
+<a aria-current="page" class="px-3.5 py-1.5 rounded-xl font-body-md transition-all bg-intensePink text-white shadow-[0_0_15px_rgba(242,61,145,0.4)] border-intensePink" data-path="busqueda-avanzada" href="#">
+        Explorar &amp; Filtrar
+      </a>
+</nav>
+<!-- Botones de Categoría Píldoras -->
+<div class="hidden xl:flex items-center gap-1.5 bg-[#262624]/90 p-1.5 rounded-xl border border-neonMagenta/30">
+<button class="category-btn px-3 py-1 rounded-lg text-xs font-semibold text-white bg-intensePink shadow-sm transition-all flex items-center gap-1.5" id="filter-btn-Todos" onclick="setCategory('Todos')">
+<i class="w-3 h-3" data-lucide="compass"></i>
+        Todos
+      </button>
+<button class="category-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-colors" id="filter-btn-Bares" onclick="setCategory('Bares')">
+        Bares &amp; Speakeasy
+      </button>
+<button class="category-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-colors" id="filter-btn-Clubs" onclick="setCategory('Clubs')">
+        Clubs &amp; Boliches
+      </button>
+<button class="category-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-colors" id="filter-btn-Rooftops" onclick="setCategory('Rooftops')">
+        Rooftops &amp; Gastro
+      </button>
+<button class="category-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-colors" id="filter-btn-Eventos" onclick="setCategory('Eventos')">
+        Shows &amp; Eventos
+      </button>
+</div>
+<!-- Buscador y Badge de Anonimato -->
+<div class="flex items-center gap-3">
+<div class="relative w-44 sm:w-56 md:w-60">
+<i class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" data-lucide="search"></i>
+<input class="w-full bg-[#262624]/90 border border-[#D930BD]/40 focus:border-intensePink text-xs rounded-xl pl-9 pr-3 py-2 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-neonMagenta transition-all" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar bares, zonas..." type="text"/>
+</div>
+<a class="flex md:hidden p-2 rounded-xl bg-black/40 border border-neonMagenta/40 text-goldYellow" data-path="busqueda-avanzada" href="#" title="Explorar &amp; Filtrar">
+<i class="w-4 h-4" data-lucide="sliders-horizontal"></i>
+</a>
+<div class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-xl bg-black/40 border border-goldYellow/30 text-xs text-goldYellow font-medium shrink-0">
+<span class="w-2 h-2 rounded-full bg-goldYellow animate-pulse"></span>
+<span>100% Anónimo</span>
+</div>
+</div>
+</div>
+</header>
+<!-- CONTENEDOR PRINCIPAL -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-6 pt-24 pb-8 transition-all duration-300">
+<div class="flex flex-col w-full">
+<!-- ATMOSPHERIC GLOW ACCENTS (CONTAINED) -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-accent-neon/15 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<!-- HEADER / HERO OF SEARCH -->
+<section class="relative w-full pt-4 pb-8 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high/80 text-highlight-gold font-label-sm text-label-sm mb-4 shadow-sm backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-highlight-gold animate-pulse"></span>
+<span class="tracking-widest uppercase">Radar Curado Nocturno</span>
+</div>
+<!-- Retro 3D Vaporwave Fredoka Headline -->
+<h1 class="font-display font-black text-3xl md:text-5xl lg:text-6xl tracking-tight text-white mb-4 leading-tight" style="text-shadow: 1px 1px 0px #F2C335, 2px 2px 0px #F2C335, 3px 3px 0px #F25749, 4px 4px 0px #F25749, 5px 5px 0px #F23D91, 6px 6px 0px #F23D91, 7px 7px 0px #D930BD;">
+        Encuentra tu Spot Nocturno Ideal
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-8 font-normal">
+        Filtra por ambiente, música, rango de precio, horarios y valoraciones anónimas verificadas.
+      </p>
+<!-- Prominent Search Bar -->
+<div class="w-full max-w-3xl relative p-1 rounded-2xl bg-surface-container/70 shadow-2xl backdrop-blur-xl">
+<div class="flex flex-col sm:flex-row items-center gap-2">
+<div class="flex items-center gap-3 w-full px-4 py-2.5">
+<span class="material-symbols-outlined text-accent-neon text-2xl select-none" style="font-variation-settings: 'FILL' 1;">search</span>
+<input class="w-full bg-transparent border-0 text-white placeholder:text-outline focus:ring-0 font-body-md text-body-md focus:outline-none" id="main-query-input" oninput="filterSpots()" placeholder="Buscar por nombre, barrio, cóctel insignia, estilo de música..." type="text"/>
+</div>
+<button class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-[#F23D91] to-[#D930BD] hover:from-[#ff489b] hover:to-[#e140c6] text-white font-label-md text-label-md tracking-wider flex items-center justify-center gap-2 shadow-lg hover:shadow-primary-container/40 transition-all shrink-0 cursor-pointer active:scale-95" onclick="triggerSearchPulse()" type="button">
+<span class="material-symbols-outlined text-lg">explore</span>
+<span>BUSCAR SPOTS</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ADVANCED FILTER BAR (LIQUID GLASS PANEL) -->
+<section class="w-full mb-10">
+<div class="w-full rounded-2xl bg-surface-container/65 p-6 backdrop-blur-xl shadow-xl flex flex-col gap-6">
+<!-- Category Chips -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-accent-neon">category</span>
+              Tipo de Experiencia
+            </span>
+<span class="font-label-sm text-label-sm text-outline">Selección Rápida</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-1" id="category-chips">
+<button class="filter-chip-cat px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-wide text-white bg-primary-container shadow-md transition-all cursor-pointer" onclick="setCategoryFilter(this, 'all')">Todos</button>
+<button class="filter-chip-cat px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-wide text-on-surface-variant hover:text-white bg-surface-container-high/60 hover:bg-surface-container-high transition-all cursor-pointer" onclick="setCategoryFilter(this, 'Speakeasy &amp; Cocktail Bar')">Speakeasy &amp; Cocktail Bar</button>
+<button class="filter-chip-cat px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-wide text-on-surface-variant hover:text-white bg-surface-container-high/60 hover:bg-surface-container-high transition-all cursor-pointer" onclick="setCategoryFilter(this, 'Clubs &amp; Boliches')">Clubs &amp; Boliches</button>
+<button class="filter-chip-cat px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-wide text-on-surface-variant hover:text-white bg-surface-container-high/60 hover:bg-surface-container-high transition-all cursor-pointer" onclick="setCategoryFilter(this, 'Rooftops Panorámicos')">Rooftops Panorámicos</button>
+<button class="filter-chip-cat px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-wide text-on-surface-variant hover:text-white bg-surface-container-high/60 hover:bg-surface-container-high transition-all cursor-pointer" onclick="setCategoryFilter(this, 'Vinotecas &amp; Jazz')">Vinotecas &amp; Jazz</button>
+<button class="filter-chip-cat px-3.5 py-1.5 rounded-full font-label-md text-label-md tracking-wide text-on-surface-variant hover:text-white bg-surface-container-high/60 hover:bg-surface-container-high transition-all cursor-pointer" onclick="setCategoryFilter(this, 'Warehouse &amp; Underground')">Warehouse &amp; Underground</button>
+</div>
+</div>
+<!-- Filter Grid: Zone, Mood, Price, Stars, Open Now -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 pt-2">
+<!-- Barrio / Zona Dropdown (Col 1-3) -->
+<div class="lg:col-span-3 flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-highlight-gold">near_me</span>
+              Zona / Barrio
+            </label>
+<div class="relative">
+<select class="w-full bg-surface-container-highest/60 text-white rounded-xl py-2 px-3 pr-8 font-body-md text-body-md focus:outline-none focus:bg-surface-container-highest cursor-pointer appearance-none" id="zone-select" onchange="filterSpots()">
+<option class="bg-surface-container-highest text-white" value="all">Todas las Zonas</option>
+<option class="bg-surface-container-highest text-white" value="Centro">Centro Histórico</option>
+<option class="bg-surface-container-highest text-white" value="Financiero">Distrito Financiero</option>
+<option class="bg-surface-container-highest text-white" value="Bohemio">Distrito Bohemio</option>
+<option class="bg-surface-container-highest text-white" value="Puerto">Dársena del Puerto</option>
+<option class="bg-surface-container-highest text-white" value="Norte">Palermo / Zona Norte</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline pointer-events-none text-lg">expand_more</span>
+</div>
+</div>
+<!-- Ambiente / Mood Pills (Col 4-6) -->
+<div class="lg:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-coralAccent">local_fire_department</span>
+              Ambiente / Mood
+            </label>
+<div class="flex flex-wrap gap-1.5 pt-0.5" id="mood-tags">
+<button class="mood-pill px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high/60 hover:text-white transition-all cursor-pointer" onclick="toggleMood(this, 'Íntimo')">Íntimo &amp; Secreto</button>
+<button class="mood-pill px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high/60 hover:text-white transition-all cursor-pointer" onclick="toggleMood(this, 'Fiesta')">Fiesta &amp; Pista</button>
+<button class="mood-pill px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high/60 hover:text-white transition-all cursor-pointer" onclick="toggleMood(this, 'Terraza')">Terraza</button>
+<button class="mood-pill px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high/60 hover:text-white transition-all cursor-pointer" onclick="toggleMood(this, 'Música en Vivo')">Música en Vivo</button>
+</div>
+</div>
+<!-- Rango de Precio (Col 7-8) -->
+<div class="lg:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-accent-neon">payments</span>
+              Precio
+            </label>
+<div class="grid grid-cols-4 gap-1 bg-surface-container-high/50 p-1 rounded-xl">
+<button class="price-btn py-1 text-center font-label-sm text-label-sm rounded-lg text-on-surface-variant hover:text-white transition-all cursor-pointer" onclick="setPriceFilter(this, '$')">$</button>
+<button class="price-btn py-1 text-center font-label-sm text-label-sm rounded-lg text-on-surface-variant hover:text-white transition-all cursor-pointer" onclick="setPriceFilter(this, '$$')">$$</button>
+<button class="price-btn py-1 text-center font-label-sm text-label-sm rounded-lg text-on-surface-variant hover:text-white transition-all cursor-pointer" onclick="setPriceFilter(this, '$$$')">$$$</button>
+<button class="price-btn py-1 text-center font-label-sm text-label-sm rounded-lg text-on-surface-variant hover:text-white transition-all cursor-pointer" onclick="setPriceFilter(this, '$$$$')">$$$$</button>
+</div>
+</div>
+<!-- Calificación Mínima (Col 9-10) -->
+<div class="lg:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-highlight-gold" style="font-variation-settings: 'FILL' 1;">star</span>
+              Mínimo Score
+            </label>
+<div class="grid grid-cols-3 gap-1 bg-surface-container-high/50 p-1 rounded-xl">
+<button class="score-btn py-1 text-center font-label-sm text-label-sm rounded-lg text-on-surface-variant hover:text-highlight-gold transition-all cursor-pointer" onclick="setScoreFilter(this, 4.5)">4.5★</button>
+<button class="score-btn py-1 text-center font-label-sm text-label-sm rounded-lg text-on-surface-variant hover:text-highlight-gold transition-all cursor-pointer" onclick="setScoreFilter(this, 4.7)">4.7★</button>
+<button class="score-btn py-1 text-center font-label-sm text-label-sm rounded-lg text-on-surface-variant hover:text-highlight-gold transition-all cursor-pointer" onclick="setScoreFilter(this, 4.9)">4.9★</button>
+</div>
+</div>
+<!-- Switch Abierto Ahora (Col 11-12) -->
+<div class="lg:col-span-1 flex flex-col justify-end">
+<button class="w-full h-10 px-3 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-high flex items-center justify-center gap-2 cursor-pointer transition-all text-on-surface-variant" id="open-now-toggle" onclick="toggleOpenNow(this)" title="Solo mostrar spots abiertos en este momento">
+<span class="w-2.5 h-2.5 rounded-full bg-outline transition-colors" id="open-led"></span>
+<span class="font-label-sm text-label-sm whitespace-nowrap">Abierto</span>
+</button>
+</div>
+</div>
+<!-- Filter Sub-bar Actions & Stats Counter -->
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<span class="font-display font-semibold text-xl text-white" id="spots-count">6</span>
+<span class="font-body-md text-body-md text-on-surface-variant">spots curados encontrados</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-high/40 hover:bg-surface-container-high text-on-surface-variant hover:text-white font-label-sm text-label-sm flex items-center gap-1.5 transition-all cursor-pointer" onclick="clearAllFilters()" type="button">
+<span class="material-symbols-outlined text-sm">refresh</span>
+<span>Limpiar Filtros</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SEARCH RESULTS GRID -->
+<section class="w-full pb-12">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="spots-grid">
+<!-- CARD 1: Aetheria Cyber Lounge -->
+<article class="spot-card group rounded-2xl bg-surface-container/70 backdrop-blur-xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between" data-category="Speakeasy &amp; Cocktail Bar" data-mood="Íntimo" data-name="Aetheria Cyber Lounge" data-open="true" data-price="$$$" data-score="4.9" data-zone="Centro">
+<div>
+<div class="relative w-full h-52 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Interior of an intimate underground cyberpunk speakeasy lounge with neon magenta underglow, dark carbon walls, brass cocktail bar counters, backlit glass shelves with vintage glassware, dramatic warm spotlights, zero people present, moody nightlife architecture, ultra sharp 8k." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC31IklyEwprbRczbn8gOv-WCjpPnphrBVPj2K6wkZtMxSvt9qclQTZgSYV5-7k-grGm0HLNj2Svk4o0AENuLSxFT67Qj4aD3xn6s08Cd3me9taiupVLawNbPb3In0JupZKuesOKqqFpxVMu2SU1j90AbSy6TfLID7gOsb8GXze54lwfmtkxZw8dFb1w--9y4-20BabLMiL03ss-NszHR2RYHGhi4w1SKhmqWL5C1ub')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<!-- Badges -->
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md bg-[#F25749] text-white font-label-sm text-label-sm font-bold shadow-md tracking-wider">
+                  Speakeasy
+                </span>
+<span class="px-2 py-1 rounded-md bg-surface-dim/80 text-white font-label-sm text-label-sm backdrop-blur-md">
+                  $$$
+                </span>
+</div>
+<!-- Rating Badge -->
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-dim/80 backdrop-blur-md flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-highlight-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold text-white">4.9</span>
+<span class="font-label-sm text-label-sm text-outline">(384)</span>
+</div>
+<div class="absolute bottom-3 left-3 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-accent-neon">location_on</span>
+<span>Centro Histórico</span>
+</div>
+</div>
+<!-- Content -->
+<div class="p-5 flex flex-col gap-3">
+<h3 class="font-display font-bold text-xl text-white group-hover:text-primary transition-colors">
+                Aetheria Cyber Lounge
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                Puerta oculta tras tintorería retro, coctelería molecular y ambientación synthwave de baja intensidad lumínica.
+              </p>
+<!-- Attribute Tags -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Entrada Secreta</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Coctelería Molecular</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Synthwave</span>
+</div>
+</div>
+</div>
+<!-- Bottom Button -->
+<div class="p-5 pt-0">
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-primary-container text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-all cursor-pointer group-hover:shadow-lg group-hover:shadow-primary-container/20" onclick="showToast('Cargando ficha de Aetheria Cyber Lounge...')" type="button">
+<span>Ver Ficha Completa</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- CARD 2: Vortex Skyline Club -->
+<article class="spot-card group rounded-2xl bg-surface-container/70 backdrop-blur-xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between" data-category="Clubs &amp; Boliches" data-mood="Fiesta" data-name="Vortex Skyline Club" data-open="true" data-price="$$$$" data-score="4.8" data-zone="Financiero">
+<div>
+<div class="relative w-full h-52 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Futuristic luxury rooftop club panoramic view on the 32nd floor, massive floor-to-ceiling glass looking over nocturnal city lights, Funktion-One sound system stack, laser magenta grid reflections on polished black marble floor, no humans, atmospheric architectural club photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7NgxtnJNMrdY15YZEvziT4jF_-UZi7lkMlY6bUJgkqZ7bKu2g29Ils1DiCbrp2GOdPZxzzng3meC2kbHBDo22X8246bOQmgcXTaLPQllANJRNkoayvsV67KAUrNkq59nLohlsdI0XWzsiGmvz4vpwt-TYCPr_vfNk7tXho0ABk3pmY-453Oj_kp_YngHlg1JYR2rYEQ8kw1N3_k-hkVXtDlo6F_p5QNgJ-p_CE3qJ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md bg-[#F25749] text-white font-label-sm text-label-sm font-bold shadow-md tracking-wider">
+                  Club &amp; Terraza
+                </span>
+<span class="px-2 py-1 rounded-md bg-surface-dim/80 text-white font-label-sm text-label-sm backdrop-blur-md">
+                  $$$$
+                </span>
+</div>
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-dim/80 backdrop-blur-md flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-highlight-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold text-white">4.8</span>
+<span class="font-label-sm text-label-sm text-outline">(512)</span>
+</div>
+<div class="absolute bottom-3 left-3 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-accent-neon">location_on</span>
+<span>Distrito Financiero</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<h3 class="font-display font-bold text-xl text-white group-hover:text-primary transition-colors">
+                Vortex Skyline Club
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                Piso 32, sistema de sonido Funktion-One y visuales de neón 360° con vista panorámica del horizonte urbano.
+              </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Piso 32</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Funktion-One</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Visuales 360°</span>
+</div>
+</div>
+</div>
+<div class="p-5 pt-0">
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-primary-container text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-all cursor-pointer group-hover:shadow-lg group-hover:shadow-primary-container/20" onclick="showToast('Cargando ficha de Vortex Skyline Club...')" type="button">
+<span>Ver Ficha Completa</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- CARD 3: Velvet Jazz & Vinoteca -->
+<article class="spot-card group rounded-2xl bg-surface-container/70 backdrop-blur-xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between" data-category="Vinotecas &amp; Jazz" data-mood="Música en Vivo" data-name="Velvet Jazz &amp; Vinoteca" data-open="true" data-price="$$$" data-score="4.7" data-zone="Bohemio">
+<div>
+<div class="relative w-full h-52 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Sophisticated bohemian jazz wine bar interior, warm glowing candlelight on dark mahogany tables, empty curved acoustic performance stage with vintage brass microphone and grand piano, wine cellar rack walls, no people, cozy intimate evening ambiance." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAULtcHbFcpUIlv-0I8avgiq8zwcuzF5jU_cTkAZAnDM3pggMiHY4jWOYREpFOiGt_kP4XyyIORzhF9ZWPRFKAPrCbu5mhEmlAhkA5Wo51vKtok3-A3PwyGzXiiG53Sxe1RHUmYrl4QcEyz3MOWjVeNxpe6Zajc3DrQUn9owolIDNcRbZxQ_6uOWOky11BAwsSCWE2v-nJ_N2FiguY8akn0BT-d8kJC8JY-sM9VlTBN')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md bg-[#F25749] text-white font-label-sm text-label-sm font-bold shadow-md tracking-wider">
+                  Vinoteca &amp; Jazz
+                </span>
+<span class="px-2 py-1 rounded-md bg-surface-dim/80 text-white font-label-sm text-label-sm backdrop-blur-md">
+                  $$$
+                </span>
+</div>
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-dim/80 backdrop-blur-md flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-highlight-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold text-white">4.7</span>
+<span class="font-label-sm text-label-sm text-outline">(245)</span>
+</div>
+<div class="absolute bottom-3 left-3 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-accent-neon">location_on</span>
+<span>Distrito Bohemio</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<h3 class="font-display font-bold text-xl text-white group-hover:text-primary transition-colors">
+                Velvet Jazz &amp; Vinoteca
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                Maridajes de autor, vinos biodinámicos y sesiones de saxo nocturno en vivo con acústica tratada.
+              </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Saxo en Vivo</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Vinos Biodinámicos</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Acústico</span>
+</div>
+</div>
+</div>
+<div class="p-5 pt-0">
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-primary-container text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-all cursor-pointer group-hover:shadow-lg group-hover:shadow-primary-container/20" onclick="showToast('Cargando ficha de Velvet Jazz &amp; Vinoteca...')" type="button">
+<span>Ver Ficha Completa</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- CARD 4: Neon Underground Warehouse -->
+<article class="spot-card group rounded-2xl bg-surface-container/70 backdrop-blur-xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between" data-category="Warehouse &amp; Underground" data-mood="Fiesta" data-name="Neon Underground Warehouse" data-open="false" data-price="$$" data-score="4.6" data-zone="Puerto">
+<div>
+<div class="relative w-full h-52 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Industrial naval hangar repurposed into an underground rave temple, exposed iron trusses, geometric neon tube installations hanging from high ceilings, wet polished concrete floor, smoke machine mist, completely empty of people, cinematic Berlin style underground architecture." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhikRrRU3ALjUoiOu1xbPbDEYEqPLmzixZKAq875Yh-HBjX5Bxgh9SQJJBFup20gRhufKJxyYipHc2AavF5wKCqJ62GMHXJ2aRxqz1gScUG3ZVuCUJ6OOiLykY9MuTBzSWPdGAJroYYAqKc892NFIuz70BLJspMtZT3M7e6iXklpcEsnXAkaUfSSjfwjfldFHttTug8ujVxE704fSr7FK6NvFNY5eFpfauK4Ufaiar')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md bg-[#F25749] text-white font-label-sm text-label-sm font-bold shadow-md tracking-wider">
+                  Industrial &amp; Rave
+                </span>
+<span class="px-2 py-1 rounded-md bg-surface-dim/80 text-white font-label-sm text-label-sm backdrop-blur-md">
+                  $$
+                </span>
+</div>
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-dim/80 backdrop-blur-md flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-highlight-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold text-white">4.6</span>
+<span class="font-label-sm text-label-sm text-outline">(430)</span>
+</div>
+<div class="absolute bottom-3 left-3 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-accent-neon">location_on</span>
+<span>Dársena del Puerto</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<h3 class="font-display font-bold text-xl text-white group-hover:text-primary transition-colors">
+                Neon Underground Warehouse
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                Hangar naval reconvertido, techno underground, luces estroboscópicas magenta y acústica industrial.
+              </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Hangar Naval</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Techno Puro</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">After Hours</span>
+</div>
+</div>
+</div>
+<div class="p-5 pt-0">
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-primary-container text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-all cursor-pointer group-hover:shadow-lg group-hover:shadow-primary-container/20" onclick="showToast('Cargando ficha de Neon Underground Warehouse...')" type="button">
+<span>Ver Ficha Completa</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- CARD 5: L'Ombre Rooftop Botanique -->
+<article class="spot-card group rounded-2xl bg-surface-container/70 backdrop-blur-xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between" data-category="Rooftops Panorámicos" data-mood="Terraza" data-name="L'Ombre Rooftop Botanique" data-open="true" data-price="$$$" data-score="4.9" data-zone="Centro">
+<div>
+<div class="relative w-full h-52 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Lush botanical garden rooftop terrace at midnight, overflowing monstera and tropical vines lit by hidden warm amber fiber optics, sleek glass perimeter overlooking lit cathedral spires in ancient old town, illuminated marble cocktail bar, no people visible, high aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxx6tg9jOvGBXgd3y6PWO_WtSWlrKl8zq65zXgv6Q-ohU-mJ4fEOJmewMMFUTcTS_wvpOkP7GMnMCrH3kFM_uucO4skAjH2tm-1NTmFL0NkSH6Yn19v35uOMihWqrb3oRYCS7TomPwjnuD7cpN_ObxJgRhpMJ-aoLdvaYAwplx6A-_SNjciTbj_azAi7HhaNoLJqpM5GDM-u5lbUEffbvSyehVjaPBN_Dl_kEbR1_T')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md bg-[#F25749] text-white font-label-sm text-label-sm font-bold shadow-md tracking-wider">
+                  Rooftop &amp; Gastro
+                </span>
+<span class="px-2 py-1 rounded-md bg-surface-dim/80 text-white font-label-sm text-label-sm backdrop-blur-md">
+                  $$$
+                </span>
+</div>
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-dim/80 backdrop-blur-md flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-highlight-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold text-white">4.9</span>
+<span class="font-label-sm text-label-sm text-outline">(290)</span>
+</div>
+<div class="absolute bottom-3 left-3 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-accent-neon">location_on</span>
+<span>Casco Antiguo</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<h3 class="font-display font-bold text-xl text-white group-hover:text-primary transition-colors">
+                L'Ombre Rooftop Botanique
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                Jardín suspendido bajo las estrellas, coctelería botánica fresca y vistas panorámicas hacia la catedral.
+              </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Jardín Nocturno</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Coctelería Floral</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Vistas Catedral</span>
+</div>
+</div>
+</div>
+<div class="p-5 pt-0">
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-primary-container text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-all cursor-pointer group-hover:shadow-lg group-hover:shadow-primary-container/20" onclick="showToast('Cargando ficha de L\'Ombre Rooftop Botanique...')" type="button">
+<span>Ver Ficha Completa</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- CARD 6: Kroma Karaoke & Vinyl Lounge -->
+<article class="spot-card group rounded-2xl bg-surface-container/70 backdrop-blur-xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between" data-category="Speakeasy &amp; Cocktail Bar" data-mood="Íntimo" data-name="Kroma Karaoke &amp; Vinyl Lounge" data-open="true" data-price="$$" data-score="4.7" data-zone="Norte">
+<div>
+<div class="relative w-full h-52 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Ultra-stylish private soundproofed karaoke and vinyl lounge booth with Japanese cyberpunk aesthetic, neon cyan and magenta backlighting, plush velvet modular seating, turntable on stainless steel console, empty room, no people, pristine night vibes." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuACZwHtThvZ-jDQQ0Vulg5hSg7YFxTHyoD8DGPo37YuCSnTizTYo7SgZ47X3OlH8AZgQNfTDnXitK8lSwWWUx4J2KLi59UcVJ8hJYNxUNN8tarxphkLPygOQz1Tz9SafxTSK6WTUOetTIlCRMBWAeATjpsnCioOlzB0cfK7YwISwewKAIR6hMcD0-nAITlqQnlhXQlv4UsxUIZ6DOTlKGoyTedsM9aJ--KEv-hpwjqA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md bg-[#F25749] text-white font-label-sm text-label-sm font-bold shadow-md tracking-wider">
+                  Karaoke &amp; Vinyl
+                </span>
+<span class="px-2 py-1 rounded-md bg-surface-dim/80 text-white font-label-sm text-label-sm backdrop-blur-md">
+                  $$
+                </span>
+</div>
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-dim/80 backdrop-blur-md flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-highlight-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md font-bold text-white">4.7</span>
+<span class="font-label-sm text-label-sm text-outline">(188)</span>
+</div>
+<div class="absolute bottom-3 left-3 flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-accent-neon">location_on</span>
+<span>Zona Norte</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<h3 class="font-display font-bold text-xl text-white group-hover:text-primary transition-colors">
+                Kroma Karaoke &amp; Vinyl Lounge
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                Salas privadas insonorizadas con estética cyberpunk, selector de vinilos vintage y cartas de gintonics de autor.
+              </p>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Salas Privadas</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Insonorizado</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-xs text-on-surface font-label-sm">Gin Premium</span>
+</div>
+</div>
+</div>
+<div class="p-5 pt-0">
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-primary-container text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-all cursor-pointer group-hover:shadow-lg group-hover:shadow-primary-container/20" onclick="showToast('Cargando ficha de Kroma Karaoke &amp; Vinyl Lounge...')" type="button">
+<span>Ver Ficha Completa</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+</div>
+<!-- No Results Feedback State -->
+<div class="hidden w-full py-16 text-center flex flex-col items-center justify-center" id="no-results">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-accent-neon text-3xl">nightlight</span>
+</div>
+<h4 class="font-display font-bold text-2xl text-white mb-2">No se encontraron spots con estos filtros</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-6">Prueba ampliando el rango de precio, cambiando de barrio o reiniciando los parámetros de búsqueda.</p>
+<button class="px-6 py-2.5 rounded-full bg-primary-container text-white font-label-md text-label-md shadow-md cursor-pointer hover:bg-accent-neon transition-all" onclick="clearAllFilters()">
+          Restablecer Filtros
+        </button>
+</div>
+</section>
+<!-- INLINE MAP INTEGRATION / RADAR OVERVIEW SECTION -->
+<section class="w-full pb-16">
+<div class="rounded-3xl bg-surface-container/60 p-6 md:p-8 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-2 text-highlight-gold font-label-sm text-label-sm uppercase tracking-wider mb-1">
+<span class="material-symbols-outlined text-base">map</span>
+<span>Vista Cartográfica Nocturna</span>
+</div>
+<h3 class="font-display font-bold text-2xl md:text-3xl text-white">
+              Puntos Geográficos Calientes
+            </h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high/80 text-on-surface font-label-sm text-label-sm flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#F23D91] animate-ping"></span>
+              6 zonas activas esta noche
+            </span>
+</div>
+</div>
+<!-- Static Map Component pipeline -->
+<div class="w-full h-80 rounded-2xl bg-cover bg-center relative shadow-inner overflow-hidden" data-location="Buenos Aires Nightlife, Argentina" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0pHlZMgIV2lEJ82BS4PEDnORyZ04ux9h28d3hge6E5KWXvRAsXuGwJ3bpewaJ-s4Kr3C9SAgAk4S8UiEpuw5GyRj52o14D4EO2Mfq1HAx84BR48U8o01ldnEFUB7NbMEI48NrsV9GNBpdgb6PP8mS-7EpEFhh5wM0G8zO2NdBSIXcP5Z27sTlCL0hJX9UFyzOTjA-PNc5Jvmx-rYfOizjPuEIl2FPK0YDSLr5ydv4')">
+<!-- Stylized map dark gradient scrim -->
+<div class="absolute inset-0 bg-surface-dim/40 backdrop-blur-[1px]"></div>
+<!-- Mock Map Markers (Neon Pins) -->
+<div class="absolute top-1/4 left-1/3 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer" onclick="showToast('Aetheria Lounge • ★ 4.9')">
+<div class="px-2.5 py-1 rounded-full bg-surface-container-highest text-white text-xs font-label-sm shadow-xl flex items-center gap-1 group-hover:scale-110 transition-transform">
+<span class="w-2 h-2 rounded-full bg-[#F23D91]"></span>
+<span>Aetheria</span>
+</div>
+<span class="material-symbols-outlined text-accent-neon -mt-1 text-2xl drop-shadow-lg" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="absolute top-1/2 right-1/4 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer" onclick="showToast('Vortex Skyline • ★ 4.8')">
+<div class="px-2.5 py-1 rounded-full bg-surface-container-highest text-white text-xs font-label-sm shadow-xl flex items-center gap-1 group-hover:scale-110 transition-transform">
+<span class="w-2 h-2 rounded-full bg-highlight-gold"></span>
+<span>Vortex 32F</span>
+</div>
+<span class="material-symbols-outlined text-highlight-gold -mt-1 text-2xl drop-shadow-lg" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer" onclick="showToast('Velvet Jazz • ★ 4.7')">
+<div class="px-2.5 py-1 rounded-full bg-surface-container-highest text-white text-xs font-label-sm shadow-xl flex items-center gap-1 group-hover:scale-110 transition-transform">
+<span class="w-2 h-2 rounded-full bg-[#F25749]"></span>
+<span>Velvet</span>
+</div>
+<span class="material-symbols-outlined text-[#F25749] -mt-1 text-2xl drop-shadow-lg" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap items-center justify-between text-xs text-on-surface-variant font-body-md gap-4">
+<p class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-highlight-gold">lock</span>
+            Geolocalización cifrada: la exploración respeta los perímetros privados de vecindarios residenciales.
+          </p>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F23D91]"></span> Speakeasy</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-highlight-gold"></span> Club / Skybar</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F25749]"></span> Vinoteca &amp; Jazz</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  let activeCategory = 'all';
+  let activePrice = null;
+  let activeScore = null;
+  let activeMood = null;
+  let openNowOnly = false;
+
+  function filterSpots() {
+    const query = (document.getElementById('main-query-input')?.value || '').toLowerCase().trim();
+    const zoneSelect = document.getElementById('zone-select')?.value || 'all';
+    const cards = document.querySelectorAll('.spot-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const name = (card.getAttribute('data-name') || '').toLowerCase();
+      const cat = card.getAttribute('data-category') || '';
+      const zone = card.getAttribute('data-zone') || '';
+      const mood = card.getAttribute('data-mood') || '';
+      const price = card.getAttribute('data-price') || '';
+      const score = parseFloat(card.getAttribute('data-score') || '0');
+      const isOpen = card.getAttribute('data-open') === 'true';
+
+      // Match text query
+      const matchQuery = !query || name.includes(query) || cat.toLowerCase().includes(query) || zone.toLowerCase().includes(query);
+      
+      // Match category
+      const matchCat = (activeCategory === 'all') || (cat.toLowerCase().includes(activeCategory.toLowerCase()));
+
+      // Match zone
+      const matchZone = (zoneSelect === 'all') || (zone.toLowerCase().includes(zoneSelect.toLowerCase()));
+
+      // Match price
+      const matchPrice = !activePrice || price === activePrice;
+
+      // Match score
+      const matchScore = !activeScore || score >= activeScore;
+
+      // Match mood
+      const matchMood = !activeMood || mood.toLowerCase().includes(activeMood.toLowerCase());
+
+      // Match open now
+      const matchOpen = !openNowOnly || isOpen;
+
+      if (matchQuery && matchCat && matchZone && matchPrice && matchScore && matchMood && matchOpen) {
+        card.style.display = 'flex';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    const countElem = document.getElementById('spots-count');
+    if (countElem) countElem.innerText = visibleCount;
+
+    const noResults = document.getElementById('no-results');
+    if (noResults) {
+      if (visibleCount === 0) {
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+      }
+    }
+  }
+
+  function setCategoryFilter(btn, cat) {
+    activeCategory = cat;
+    document.querySelectorAll('.filter-chip-cat').forEach(b => {
+      b.classList.remove('bg-primary-container', 'text-white', 'shadow-md');
+      b.classList.add('text-on-surface-variant', 'bg-surface-container-high/60');
+    });
+    btn.classList.add('bg-primary-container', 'text-white', 'shadow-md');
+    btn.classList.remove('text-on-surface-variant', 'bg-surface-container-high/60');
+    filterSpots();
+  }
+
+  function setPriceFilter(btn, price) {
+    if (activePrice === price) {
+      activePrice = null;
+      btn.classList.remove('bg-primary-container', 'text-white');
+      btn.classList.add('text-on-surface-variant');
+    } else {
+      activePrice = price;
+      document.querySelectorAll('.price-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-white');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary-container', 'text-white');
+      btn.classList.remove('text-on-surface-variant');
+    }
+    filterSpots();
+  }
+
+  function setScoreFilter(btn, score) {
+    if (activeScore === score) {
+      activeScore = null;
+      btn.classList.remove('bg-highlight-gold', 'text-surface-dim', 'font-bold');
+      btn.classList.add('text-on-surface-variant');
+    } else {
+      activeScore = score;
+      document.querySelectorAll('.score-btn').forEach(b => {
+        b.classList.remove('bg-highlight-gold', 'text-surface-dim', 'font-bold');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-highlight-gold', 'text-surface-dim', 'font-bold');
+      btn.classList.remove('text-on-surface-variant');
+    }
+    filterSpots();
+  }
+
+  function toggleMood(btn, mood) {
+    if (activeMood === mood) {
+      activeMood = null;
+      btn.classList.remove('bg-coralAccent', 'text-white');
+      btn.classList.add('text-on-surface-variant', 'bg-surface-container-high/60');
+    } else {
+      activeMood = mood;
+      document.querySelectorAll('.mood-pill').forEach(b => {
+        b.classList.remove('bg-coralAccent', 'text-white');
+        b.classList.add('text-on-surface-variant', 'bg-surface-container-high/60');
+      });
+      btn.classList.add('bg-coralAccent', 'text-white');
+      btn.classList.remove('text-on-surface-variant', 'bg-surface-container-high/60');
+    }
+    filterSpots();
+  }
+
+  function toggleOpenNow(btn) {
+    openNowOnly = !openNowOnly;
+    const led = document.getElementById('open-led');
+    if (openNowOnly) {
+      btn.classList.add('bg-surface-container-highest', 'text-white');
+      led.classList.remove('bg-outline');
+      led.classList.add('bg-highlight-gold', 'animate-pulse');
+    } else {
+      btn.classList.remove('bg-surface-container-highest', 'text-white');
+      led.classList.remove('bg-highlight-gold', 'animate-pulse');
+      led.classList.add('bg-outline');
+    }
+    filterSpots();
+  }
+
+  function clearAllFilters() {
+    activeCategory = 'all';
+    activePrice = null;
+    activeScore = null;
+    activeMood = null;
+    openNowOnly = false;
+
+    const input = document.getElementById('main-query-input');
+    if (input) input.value = '';
+
+    const zone = document.getElementById('zone-select');
+    if (zone) zone.value = 'all';
+
+    // Reset Cat pills
+    const firstCat = document.querySelector('.filter-chip-cat');
+    if (firstCat) setCategoryFilter(firstCat, 'all');
+
+    // Reset Price
+    document.querySelectorAll('.price-btn').forEach(b => {
+      b.classList.remove('bg-primary-container', 'text-white');
+      b.classList.add('text-on-surface-variant');
+    });
+
+    // Reset Score
+    document.querySelectorAll('.score-btn').forEach(b => {
+      b.classList.remove('bg-highlight-gold', 'text-surface-dim', 'font-bold');
+      b.classList.add('text-on-surface-variant');
+    });
+
+    // Reset Mood
+    document.querySelectorAll('.mood-pill').forEach(b => {
+      b.classList.remove('bg-coralAccent', 'text-white');
+      b.classList.add('text-on-surface-variant', 'bg-surface-container-high/60');
+    });
+
+    // Reset Open
+    const openBtn = document.getElementById('open-now-toggle');
+    const led = document.getElementById('open-led');
+    if (openBtn && led) {
+      openBtn.classList.remove('bg-surface-container-highest', 'text-white');
+      led.classList.remove('bg-highlight-gold', 'animate-pulse');
+      led.classList.add('bg-outline');
+    }
+
+    filterSpots();
+    showToast('Filtros restablecidos');
+  }
+
+  function triggerSearchPulse() {
+    filterSpots();
+    showToast('Búsqueda actualizada');
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    if (toast && toastText) {
+      toastText.innerText = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2500);
+    }
+  }
+</script>
+</main>
+<!-- FOOTER ESTILIZADO -->
+<footer class="w-full mt-auto border-t border-[#D930BD]/20 bg-[#262624]/95 py-6 px-6 text-xs text-slate-400">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-lg bg-gradient-to-tr from-intensePink to-coralAccent flex items-center justify-center text-white">
+<i class="w-3.5 h-3.5" data-lucide="moon"></i>
+</div>
+<span class="font-vaporwave-subtle text-sm text-white">NOCTURNA GUIDES</span>
+<span>© 2025 • Catálogo Curado de Vida Nocturna. Privacidad garantizada sin imágenes de personas.</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="hover:text-goldYellow transition-colors" href="javascript:void(0)">Privacidad Anónima</a>
+<a class="hover:text-neonMagenta transition-colors" href="javascript:void(0)">Criterios de Calificación</a>
+<a class="hover:text-intensePink transition-colors" href="javascript:void(0)">Sugerir Nuevo Spot</a>
+</div>
+</div>
+</footer>
+</div>
+<!-- NOTIFICACIÓN TOAST -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 liquid-glass border-intensePink px-5 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-white shadow-2xl" id="toast">
+<i class="w-4 h-4 text-goldYellow" data-lucide="check-circle"></i>
+<span id="toast-text">Acción ejecutada</span>
+</div>
+<script>
+  // Sincronización inicial y soporte global de iconos
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.lucide) { window.lucide.createIcons(); }
+  });
+</script>
+</body></html>

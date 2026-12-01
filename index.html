@@ -1,0 +1,1128 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>NOCTURNA | Catálogo Curado de Vida Nocturna</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Google Fonts: Fredoka (Vaporwave 3D isometric rounded typography from tipografia.jpg) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            carbon: '#262624',
+            intensePink: '#F23D91',
+            neonMagenta: '#D930BD',
+            goldYellow: '#F2C335',
+            coralAccent: '#F25749',
+          },
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos tipográficos 3D Vaporwave inspirados fielmente en tipografia.jpg */
+    .font-vaporwave-3d {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      text-shadow: 
+        2px 2px 0px #F2C335,
+        4px 4px 0px #F25749,
+        6px 6px 0px #F23D91,
+        8px 8px 0px #D930BD,
+        10px 10px 0px #06b6d4;
+    }
+
+    .font-vaporwave-hero {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 
+        2px 2px 0px #F2C335,
+        4px 4px 0px #F25749,
+        6px 6px 0px #F23D91,
+        8px 8px 0px #D930BD;
+    }
+
+    .font-vaporwave-subtle {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 
+        1.5px 1.5px 0px #F2C335,
+        3px 3px 0px #F25749,
+        4.5px 4.5px 0px #D930BD;
+    }
+
+    .font-display-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* Liquid Glass & Glows con la paleta de 5 colores */
+    .liquid-glass {
+      background: rgba(38, 38, 36, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(217, 48, 189, 0.28);
+      box-shadow: 0 16px 36px 0 rgba(18, 18, 16, 0.75), inset 0 1px 1px 0 rgba(242, 195, 53, 0.12);
+    }
+    
+    .liquid-glass-card {
+      background: rgba(38, 38, 36, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(217, 48, 189, 0.32);
+      box-shadow: 0 12px 30px -4px rgba(10, 10, 9, 0.7);
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    
+    .liquid-glass-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: #D930BD;
+      box-shadow: 0 0 25px rgba(217, 48, 189, 0.5), 0 0 10px rgba(242, 61, 145, 0.35);
+    }
+
+    .ambient-glow-1 {
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(217, 48, 189, 0.18) 0%, rgba(38, 38, 36, 0.05) 60%, transparent 80%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow-2 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(242, 61, 145, 0.16) 0%, rgba(242, 87, 73, 0.08) 50%, transparent 80%);
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Scrollbar horizontal estilizado */
+    .h-catalog-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .h-catalog-scroll::-webkit-scrollbar-track {
+      background: rgba(38, 38, 36, 0.85);
+      border-radius: 9999px;
+    }
+    .h-catalog-scroll::-webkit-scrollbar-thumb {
+      background: rgba(217, 48, 189, 0.45);
+      border-radius: 9999px;
+      border: 2px solid #262624;
+    }
+    .h-catalog-scroll::-webkit-scrollbar-thumb:hover {
+      background: #F23D91;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#262624] text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-intensePink selection:text-white font-sans antialiased">
+  <!-- Luces decorativas de fondo -->
+  <div class="ambient-glow-1 top-[-80px] left-[15%]"></div>
+  <div class="ambient-glow-2 top-[35%] right-[-100px]"></div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+    <!-- HEADER & NAV BAR -->
+    <header class="sticky top-0 z-50 w-full px-6 py-4">
+      <nav class="max-w-7xl mx-auto liquid-glass rounded-2xl px-6 py-3.5 flex items-center justify-between border-[#D930BD]/30 shadow-2xl">
+        <!-- Logo con tipografía 3D de la imagen -->
+        <div class="flex items-center gap-3 cursor-pointer group" onclick="backToCatalog()">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-intensePink via-neonMagenta to-coralAccent flex items-center justify-center shadow-lg shadow-neonMagenta/40 group-hover:scale-105 transition-transform duration-300 border border-goldYellow/30">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon-star" class="lucide lucide-moon-star w-5 h-5 text-goldYellow"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path></svg>
+          </div>
+          <div>
+            <span class="font-vaporwave-3d text-2xl tracking-wider block leading-none">NOCTURNA</span>
+            <span class="block text-[10px] tracking-widest uppercase font-semibold text-slate-400 mt-1">Guía Nocturna Curada</span>
+          </div>
+        </div>
+
+        <!-- Botones de Categoría -->
+        <a href="./busqueda.html" id="btn-explore-filters" title="Explorar &amp; Filtrar experiencias" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-intensePink to-neonMagenta border border-intensePink hover:border-goldYellow hover:shadow-[0_0_20px_rgba(242,61,145,0.6)] hover:scale-105 active:scale-95 transition-all shadow-[0_0_12px_rgba(242,61,145,0.4)] tracking-wide shrink-0">
+  <i class="w-3.5 h-3.5 text-white" data-lucide="sliders-horizontal"></i>
+  <span>Explorar &amp; Filtrar</span>
+</a><div class="hidden md:flex items-center gap-1.5 bg-[#262624]/90 p-1.5 rounded-xl border border-neonMagenta/30">
+          <button id="filter-btn-Todos" onclick="setCategory('Todos')" onclick="busqueda.html" class="category-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-intensePink shadow-sm transition-all flex items-center gap-1.5">
+             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="compass" class="lucide lucide-compass w-3.5 h-3.5"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path><circle cx="12" cy="12" r="10"></circle></svg>
+            Todos
+          </button>
+          <button id="filter-btn-Bares" onclick="setCategory('Bares')" class="category-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+            Bares &amp; Speakeasy
+          </button>
+          <button id="filter-btn-Clubs" onclick="setCategory('Clubs')" class="category-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+            Clubs &amp; Boliches
+          </button>
+          <button id="filter-btn-Rooftops" onclick="setCategory('Rooftops')" class="category-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+            Rooftops &amp; Gastro
+          </button>
+          <button id="filter-btn-Eventos" onclick="setCategory('Eventos')" class="category-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+            Shows &amp; Eventos
+          </button>
+        </div>
+
+        <!-- Buscador y Badge de Anonimato -->
+        <div class="flex items-center gap-3">
+          <div class="relative w-52 md:w-64">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar bares, estilo, zonas..." class="w-full bg-[#262624]/90 border border-[#D930BD]/40 focus:border-intensePink text-xs rounded-xl pl-9 pr-3 py-2 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-neonMagenta transition-all">
+          </div>
+          <div class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-xl bg-black/40 border border-goldYellow/30 text-xs text-goldYellow font-medium">
+            <span class="w-2 h-2 rounded-full bg-goldYellow animate-pulse"></span>
+            <span>100% Anónimo</span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL: VISTA CATÁLOGO HORIZONTAL -->
+    <main id="catalog-view" class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 transition-all duration-300">
+      <!-- Hero de Bienvenida con tipografía 3D de la imagen en escala armónica -->
+      <section class="mb-10 liquid-glass rounded-3xl p-8 border-[#D930BD]/25 relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-intensePink/15 border border-intensePink/40 text-intensePink text-xs font-semibold uppercase tracking-wider mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-3.5 h-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+            Catálogo Curado en Línea Horizontal
+          </div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-display-title font-black tracking-tight text-white mb-4 leading-tight">
+            Experiencias Nocturnas con <span class="font-vaporwave-hero text-transparent bg-clip-text bg-gradient-to-r from-intensePink via-neonMagenta to-goldYellow">pulso &amp; atmósfera</span>
+          </h1>
+          <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6 font-normal">
+            Explora nuestra selección en un carrusel continuo. Desliza horizontalmente, pasa el cursor para iluminar cada tarjeta y haz clic para entrar al detalle completo con galería interactiva y valoraciones verificadas.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-medium">
+            <div class="flex items-center gap-2 bg-[#262624]/90 px-3.5 py-2 rounded-xl border border-goldYellow/40 text-goldYellow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 fill-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+              <span class="font-bold">4.9</span> Promedio Nocturno
+            </div>
+            <div class="flex items-center gap-2 bg-[#262624]/90 px-3.5 py-2 rounded-xl border border-intensePink/40 text-intensePink">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="lucide lucide-shield-check w-4 h-4"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <span class="font-bold" id="spots-count-badge">6 Spots</span> Seleccionados
+            </div>
+            <div class="flex items-center gap-2 bg-[#262624]/90 px-3.5 py-2 rounded-xl border border-coralAccent/40 text-coralAccent">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="flame" class="lucide lucide-flame w-4 h-4"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+              <span class="font-bold">Abiertos Hoy</span> Verificados
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN DEL CATÁLOGO HORIZONTAL -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-intensePink inline-block"></span>
+              <h2 class="text-2xl font-display-title font-bold text-white tracking-wide">
+                Catálogo de Experiencias Nocturnas
+              </h2>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 pl-4">Fila continua de navegación horizontal sin solapamiento. Desliza hacia los lados para explorar todos los espacios.</p>
+          </div>
+          <!-- Controles de Scroll Horizontal -->
+          <div class="flex items-center gap-2">
+            <button onclick="scrollCatalog(-1)" class="w-9 h-9 rounded-xl bg-[#262624] border border-neonMagenta/40 hover:border-intensePink text-slate-300 hover:text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-md" title="Desplazar a la izquierda">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" class="lucide lucide-chevron-left w-4 h-4"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button onclick="scrollCatalog(1)" class="w-9 h-9 rounded-xl bg-[#262624] border border-neonMagenta/40 hover:border-intensePink text-slate-300 hover:text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-md" title="Desplazar a la derecha">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-4 h-4"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- CONTENEDOR HORIZONTAL EN UNA SOLA LÍNEA (flex-nowrap, no solapado) -->
+        <div id="catalog-container" class="h-catalog-scroll flex flex-nowrap items-stretch gap-6 overflow-x-auto pb-6 pt-2 px-1 scroll-smooth">
+        <div onclick="openDetail('aetheria')" class="liquid-glass-card rounded-2xl w-[320px] md:w-[350px] shrink-0 cursor-pointer overflow-hidden p-3.5 flex flex-col justify-between group select-none">
+          <div>
+            <!-- Imagen con badge y efecto Liquid Glass -->
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 bg-black/40">
+              <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Aetheria Cyber Lounge" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#262624] via-transparent to-black/20"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coralAccent/90 text-white backdrop-blur-sm shadow-md">
+                  Cocktail Bar &amp; Speakeasy
+                </span>
+              </div>
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/70 border border-goldYellow/50 text-goldYellow backdrop-blur-sm">
+                  $$$
+                </span>
+              </div>
+              
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 bg-[#262624]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-goldYellow/40">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-3.5 h-3.5 fill-goldYellow text-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                <span class="text-xs font-bold text-white">4.9</span>
+                <span class="text-[10px] text-slate-400 font-normal">(384)</span>
+              </div>
+            </div>
+
+            <!-- Nombre con tipografía 3D de la imagen en tamaño proporcional armónico -->
+            <h3 class="font-vaporwave-subtle text-xl text-white group-hover:text-goldYellow transition-colors line-clamp-1 mb-1.5">
+              Aetheria Cyber Lounge
+            </h3>
+            
+            <!-- Ubicación -->
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-3.5 h-3.5 text-intensePink shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span class="truncate">Zona Centro Histórico</span>
+            </div>
+
+            <!-- Resumen breve -->
+            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+              Aetheria se oculta tras una fachada sobria e industrial. Al cruzar el umbral, se despliega un sanctum nocturno iluminado por halos de neón magenta y cian, con una propuesta de coctelería de autor infusionada en frío y sutiles sesiones de deep house. Es el refugio predilecto para iniciar la noche con misticismo y sofisticación.
+            </p>
+          </div>
+
+          <!-- Footer de Tarjeta: Horario y CTA -->
+          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-3 h-3 text-neonMagenta"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              Miércoles a Domingo 
+            </span>
+            <span class="font-bold text-intensePink group-hover:text-coralAccent inline-flex items-center gap-1 transition-colors">
+              Ver experiencia <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"></path></svg>
+            </span>
+          </div>
+        </div>
+      
+        <div onclick="openDetail('vortex')" class="liquid-glass-card rounded-2xl w-[320px] md:w-[350px] shrink-0 cursor-pointer overflow-hidden p-3.5 flex flex-col justify-between group select-none">
+          <div>
+            <!-- Imagen con badge y efecto Liquid Glass -->
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 bg-black/40">
+              <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Vortex Skyline Club" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#262624] via-transparent to-black/20"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coralAccent/90 text-white backdrop-blur-sm shadow-md">
+                  Club &amp; Terraza Panorámica
+                </span>
+              </div>
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/70 border border-goldYellow/50 text-goldYellow backdrop-blur-sm">
+                  $$$$
+                </span>
+              </div>
+              
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 bg-[#262624]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-goldYellow/40">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-3.5 h-3.5 fill-goldYellow text-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                <span class="text-xs font-bold text-white">4.8</span>
+                <span class="text-[10px] text-slate-400 font-normal">(512)</span>
+              </div>
+            </div>
+
+            <!-- Nombre con tipografía 3D de la imagen en tamaño proporcional armónico -->
+            <h3 class="font-vaporwave-subtle text-xl text-white group-hover:text-goldYellow transition-colors line-clamp-1 mb-1.5">
+              Vortex Skyline Club
+            </h3>
+            
+            <!-- Ubicación -->
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-3.5 h-3.5 text-intensePink shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span class="truncate">Distrito Financiero</span>
+            </div>
+
+            <!-- Resumen breve -->
+            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+              Ubicado en el piso 32 con una panorámica inigualable de la ciudad nocturna, Vortex es la meca del sonido techno melódico y house progresivo. Su sistema acústico suspendido en 360 grados y su piso de vidrio reforzado ofrecen una sensación de ingravidez entre rascacielos iluminados.
+            </p>
+          </div>
+
+          <!-- Footer de Tarjeta: Horario y CTA -->
+          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-3 h-3 text-neonMagenta"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              Jueves a Sábado 
+            </span>
+            <span class="font-bold text-intensePink group-hover:text-coralAccent inline-flex items-center gap-1 transition-colors">
+              Ver experiencia <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"></path></svg>
+            </span>
+          </div>
+        </div>
+      
+        <div onclick="openDetail('velvet')" class="liquid-glass-card rounded-2xl w-[320px] md:w-[350px] shrink-0 cursor-pointer overflow-hidden p-3.5 flex flex-col justify-between group select-none">
+          <div>
+            <!-- Imagen con badge y efecto Liquid Glass -->
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 bg-black/40">
+              <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Velvet Jazz &amp; Vinoteca" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#262624] via-transparent to-black/20"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coralAccent/90 text-white backdrop-blur-sm shadow-md">
+                  Vinoteca &amp; Jazz Acústico
+                </span>
+              </div>
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/70 border border-goldYellow/50 text-goldYellow backdrop-blur-sm">
+                  $$$
+                </span>
+              </div>
+              
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 bg-[#262624]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-goldYellow/40">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-3.5 h-3.5 fill-goldYellow text-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                <span class="text-xs font-bold text-white">4.7</span>
+                <span class="text-[10px] text-slate-400 font-normal">(245)</span>
+              </div>
+            </div>
+
+            <!-- Nombre con tipografía 3D de la imagen en tamaño proporcional armónico -->
+            <h3 class="font-vaporwave-subtle text-xl text-white group-hover:text-goldYellow transition-colors line-clamp-1 mb-1.5">
+              Velvet Jazz &amp; Vinoteca
+            </h3>
+            
+            <!-- Ubicación -->
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-3.5 h-3.5 text-intensePink shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span class="truncate">Distrito Bohemio</span>
+            </div>
+
+            <!-- Resumen breve -->
+            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+              Una experiencia para deleitarse con maridajes de vinos boutique internacionales y tapas de autor. Cada noche, ensambles en vivo de jazz suave y soul tocan en un escenario semicircular rodeado de paneles acústicos de nogal y mesas bajas con velas aromáticas.
+            </p>
+          </div>
+
+          <!-- Footer de Tarjeta: Horario y CTA -->
+          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-3 h-3 text-neonMagenta"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              Martes a Domingo 
+            </span>
+            <span class="font-bold text-intensePink group-hover:text-coralAccent inline-flex items-center gap-1 transition-colors">
+              Ver experiencia <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"></path></svg>
+            </span>
+          </div>
+        </div>
+      
+        <div onclick="openDetail('neon-warehouse')" class="liquid-glass-card rounded-2xl w-[320px] md:w-[350px] shrink-0 cursor-pointer overflow-hidden p-3.5 flex flex-col justify-between group select-none">
+          <div>
+            <!-- Imagen con badge y efecto Liquid Glass -->
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 bg-black/40">
+              <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Neon Underground" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#262624] via-transparent to-black/20"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coralAccent/90 text-white backdrop-blur-sm shadow-md">
+                  Warehouse Industrial
+                </span>
+              </div>
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/70 border border-goldYellow/50 text-goldYellow backdrop-blur-sm">
+                  $$
+                </span>
+              </div>
+              
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 bg-[#262624]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-goldYellow/40">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-3.5 h-3.5 fill-goldYellow text-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                <span class="text-xs font-bold text-white">4.6</span>
+                <span class="text-[10px] text-slate-400 font-normal">(430)</span>
+              </div>
+            </div>
+
+            <!-- Nombre con tipografía 3D de la imagen en tamaño proporcional armónico -->
+            <h3 class="font-vaporwave-subtle text-xl text-white group-hover:text-goldYellow transition-colors line-clamp-1 mb-1.5">
+              Neon Underground
+            </h3>
+            
+            <!-- Ubicación -->
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-3.5 h-3.5 text-intensePink shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span class="truncate">Dársena del Puerto</span>
+            </div>
+
+            <!-- Resumen breve -->
+            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+              Un templo de la música electrónica underground instalado en un antiguo almacén portuario restaurado. Vigas de hierro a la vista, muros de ladrillo bruto y una imponente instalación de lásers volumétricos que transforman la pista en un caleidoscopio sonoro inmersivo.
+            </p>
+          </div>
+
+          <!-- Footer de Tarjeta: Horario y CTA -->
+          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-3 h-3 text-neonMagenta"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              Viernes &amp; Sábado 
+            </span>
+            <span class="font-bold text-intensePink group-hover:text-coralAccent inline-flex items-center gap-1 transition-colors">
+              Ver experiencia <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"></path></svg>
+            </span>
+          </div>
+        </div>
+      
+        <div onclick="openDetail('solarium-rooftop')" class="liquid-glass-card rounded-2xl w-[320px] md:w-[350px] shrink-0 cursor-pointer overflow-hidden p-3.5 flex flex-col justify-between group select-none">
+          <div>
+            <!-- Imagen con badge y efecto Liquid Glass -->
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 bg-black/40">
+              <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Solarium Botanical Sky" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#262624] via-transparent to-black/20"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coralAccent/90 text-white backdrop-blur-sm shadow-md">
+                  Rooftop Garden &amp; Dining
+                </span>
+              </div>
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/70 border border-goldYellow/50 text-goldYellow backdrop-blur-sm">
+                  $$$$
+                </span>
+              </div>
+              
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 bg-[#262624]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-goldYellow/40">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-3.5 h-3.5 fill-goldYellow text-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                <span class="text-xs font-bold text-white">4.9</span>
+                <span class="text-[10px] text-slate-400 font-normal">(620)</span>
+              </div>
+            </div>
+
+            <!-- Nombre con tipografía 3D de la imagen en tamaño proporcional armónico -->
+            <h3 class="font-vaporwave-subtle text-xl text-white group-hover:text-goldYellow transition-colors line-clamp-1 mb-1.5">
+              Solarium Botanical Sky
+            </h3>
+            
+            <!-- Ubicación -->
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-3.5 h-3.5 text-intensePink shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span class="truncate">Paseo de la Bahía</span>
+            </div>
+
+            <!-- Resumen breve -->
+            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+              Un oasis botánico suspendido sobre el océano. Diseñado con invernaderos geodésicos transparentes climatizados, vegetación tropical y una carta de mixología inspirada en flores exóticas y destilados añejados. Ideal para disfrutar el atardecer y prolongar la velada bajo las estrellas.
+            </p>
+          </div>
+
+          <!-- Footer de Tarjeta: Horario y CTA -->
+          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-3 h-3 text-neonMagenta"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              Miércoles a Domingo 
+            </span>
+            <span class="font-bold text-intensePink group-hover:text-coralAccent inline-flex items-center gap-1 transition-colors">
+              Ver experiencia <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"></path></svg>
+            </span>
+          </div>
+        </div>
+      
+        <div onclick="openDetail('chronos-show')" class="liquid-glass-card rounded-2xl w-[320px] md:w-[350px] shrink-0 cursor-pointer overflow-hidden p-3.5 flex flex-col justify-between group select-none">
+          <div>
+            <!-- Imagen con badge y efecto Liquid Glass -->
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 bg-black/40">
+              <img src="https://images.unsplash.com/photo-1469488865564-c2de10f69f96?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Chronos Cabaret &amp; Shows" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#262624] via-transparent to-black/20"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coralAccent/90 text-white backdrop-blur-sm shadow-md">
+                  Teatro Inmersivo &amp; Cena
+                </span>
+              </div>
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/70 border border-goldYellow/50 text-goldYellow backdrop-blur-sm">
+                  $$$$
+                </span>
+              </div>
+              
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 bg-[#262624]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-goldYellow/40">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-3.5 h-3.5 fill-goldYellow text-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                <span class="text-xs font-bold text-white">4.8</span>
+                <span class="text-[10px] text-slate-400 font-normal">(310)</span>
+              </div>
+            </div>
+
+            <!-- Nombre con tipografía 3D de la imagen en tamaño proporcional armónico -->
+            <h3 class="font-vaporwave-subtle text-xl text-white group-hover:text-goldYellow transition-colors line-clamp-1 mb-1.5">
+              Chronos Cabaret &amp; Shows
+            </h3>
+            
+            <!-- Ubicación -->
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-3.5 h-3.5 text-intensePink shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span class="truncate">Avenida de los Teatros</span>
+            </div>
+
+            <!-- Resumen breve -->
+            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+              Cena espectáculo de alta gama inspirada en los cabarets de vanguardia de los años 20 combinada con escenografía de video mapping y acrobacia aérea. Una experiencia multisensorial donde cada plato acompaña un acto teatral en un formato de mesa interactivo.
+            </p>
+          </div>
+
+          <!-- Footer de Tarjeta: Horario y CTA -->
+          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-3 h-3 text-neonMagenta"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              Jueves a Domingo 
+            </span>
+            <span class="font-bold text-intensePink group-hover:text-coralAccent inline-flex items-center gap-1 transition-colors">
+              Ver experiencia <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"></path></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-400 px-2 pt-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-goldYellow"></span>
+            <span>Haz clic en cualquier tarjeta para abrir la ficha técnica y galería</span>
+          </div>
+          <span id="spots-count-footer" class="font-medium text-slate-300">6 experiencias disponibles</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- VISTA DE DETALLE: APARECE AL HACER CLIC EN UNA TARJETA (PANEL IZQUIERDO: GALERÍA | PANEL DERECHO: INFO) -->
+    <main id="detail-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-6 py-6 animate-fadeInUp">
+      <!-- Botón de Retorno al Catálogo Principal -->
+      <div class="mb-6 flex items-center justify-between">
+        <button onclick="backToCatalog()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#262624] border border-neonMagenta/50 hover:border-intensePink text-sm font-semibold text-slate-200 hover:text-white transition-all hover:shadow-[0_0_15px_rgba(217,48,189,0.4)] group">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4 text-intensePink group-hover:-translate-x-1 transition-transform"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+          Volver al Catálogo Horizontal
+        </button>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Vista interactiva de detalle</span>
+          <span class="text-neonMagenta">•</span>
+          <span id="detail-breadcrumb" class="text-slate-200 font-medium">Aetheria Cyber Lounge</span>
+        </div>
+      </div>
+
+      <!-- CONTENEDOR DE DOS PANELES: IZQUIERDA GALERÍA | DERECHA INFORMACIÓN -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- PANEL IZQUIERDO: GALERÍA DE IMÁGENES -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="liquid-glass rounded-3xl p-4 border-neonMagenta/30 relative overflow-hidden group">
+            <!-- Imagen Principal de Gran Tamaño -->
+            <div class="relative w-full h-[400px] md:h-[460px] rounded-2xl overflow-hidden bg-black/60 border border-white/10 shadow-2xl">
+              <img id="detail-main-img" src="" alt="Vista Principal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#262624] via-transparent to-black/30"></div>
+              
+              <!-- Badges Superpuestos -->
+              <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                <span id="detail-category-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-coralAccent/90 text-white backdrop-blur-md shadow-lg">
+                  COCKTAIL BAR &amp; SPEAKEASY
+                </span>
+                <span id="detail-price-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#262624]/80 border border-goldYellow/50 text-goldYellow backdrop-blur-md">
+                  $$$
+                </span>
+              </div>
+
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-goldYellow font-semibold flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-3.5 h-3.5 fill-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                    Experiencia Destacada
+                  </span>
+                  <h3 id="detail-img-caption" class="text-xl font-display-title font-bold text-white drop-shadow-md">
+                    Barra Principal &amp; Cava de Autor
+                  </h3>
+                </div>
+                <div class="flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 text-xs text-slate-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" class="lucide lucide-camera w-3.5 h-3.5 text-neonMagenta"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+                  <span>Galería Verificada</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Galería Complementaria de Imágenes Secundarias -->
+            <div class="mt-4">
+              <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-2">Tomas Secundarias &amp; Atmósfera:</span>
+              <div id="detail-gallery-thumbs" class="grid grid-cols-4 gap-3">
+                <!-- Miniaturas inyectadas dinámicamente -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL DERECHO: TODA LA INFORMACIÓN DETALLADA -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="liquid-glass rounded-3xl p-6 md:p-8 border-neonMagenta/40 space-y-6">
+            
+            <!-- Encabezado de Título y Valoración -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span id="detail-type" class="text-xs font-bold tracking-widest text-intensePink uppercase">
+                  Speakeasy Subterráneo
+                </span>
+                <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-goldYellow/15 border border-goldYellow/50 text-goldYellow font-bold text-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 fill-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                  <span id="detail-rating">4.9</span>
+                  <span id="detail-reviews" class="text-xs text-goldYellow/70 font-normal">(384)</span>
+                </div>
+              </div>
+
+              <!-- Nombre con tipografía 3D sutil estilo Vaporwave -->
+              <h2 id="detail-title" class="font-vaporwave-subtle text-3xl md:text-4xl leading-tight">
+                Aetheria Cyber Lounge
+              </h2>
+            </div>
+
+            <!-- Bloques de Ubicación y Horarios -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+              <div class="p-3.5 rounded-2xl bg-[#262624]/90 border border-neonMagenta/30 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-intensePink/20 text-intensePink flex items-center justify-center shrink-0 border border-intensePink/30">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-4 h-4"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div>
+                  <span class="text-slate-400 block font-medium">Ubicación y Zona</span>
+                  <span id="detail-location" class="font-semibold text-slate-100 block text-xs mt-0.5">Zona Centro Histórico</span>
+                  <span id="detail-address" class="text-[11px] text-slate-400 block mt-0.5">Callejón de las Luces 402</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-[#262624]/90 border border-neonMagenta/30 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-goldYellow/20 text-goldYellow flex items-center justify-center shrink-0 border border-goldYellow/30">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock w-4 h-4"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                </div>
+                <div>
+                  <span class="text-slate-400 block font-medium">Horario Nocturno</span>
+                  <span id="detail-schedule" class="font-semibold text-slate-100 block text-xs mt-0.5">Mié a Dom: 20:00 - 04:00</span>
+                  <span class="text-[11px] text-goldYellow block mt-0.5">Acceso por reserva previa</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Descripción Detallada del Lugar -->
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="align-left" class="lucide lucide-align-left w-4 h-4 text-neonMagenta"><path d="M15 12H3"></path><path d="M17 18H3"></path><path d="M21 6H3"></path></svg>
+                Descripción de la Experiencia
+              </h4>
+              <p id="detail-description" class="text-sm text-slate-300 leading-relaxed font-light">
+                Aetheria se oculta tras una fachada sobria e industrial. Al cruzar el umbral, se despliega un sanctum nocturno iluminado por halos de neón magenta y cian, con coctelería molecular curada por mixólogos internacionales y DJs residentes de ambient y synthwave.
+              </p>
+            </div>
+
+            <!-- Atmósfera y Código Estético -->
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-neonMagenta/10 via-intensePink/10 to-coralAccent/10 border border-neonMagenta/35 space-y-2">
+              <span class="text-xs font-bold text-coralAccent uppercase tracking-wide flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-3.5 h-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+                Atmósfera &amp; Código Estético
+              </span>
+              <p id="detail-vibe" class="text-xs text-slate-200 italic leading-normal">
+                "Luces de neón magenta, coctelería molecular, cabina DJ cyberpunk y techos abovedados de vidrio translúcido."
+              </p>
+            </div>
+
+            <!-- Servicios y Puntos Fuertes -->
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-2.5">
+                Puntos Fuertes &amp; Servicios:
+              </span>
+              <div id="detail-tags" class="flex flex-wrap gap-2">
+                <!-- Badges inyectados dinámicamente -->
+              </div>
+            </div>
+
+            <!-- Botones de Acción Interactivo -->
+            <div class="pt-2 flex items-center gap-3">
+              <button onclick="simulateAction('guardar')" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-intensePink via-neonMagenta to-coralAccent text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 transition-all shadow-[0_0_20px_rgba(242,61,145,0.4)] flex items-center justify-center gap-2 active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bookmark" class="lucide lucide-bookmark w-4 h-4"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+                Guardar en Favoritos
+              </button>
+              <button onclick="simulateAction('compartir')" class="p-3 rounded-xl bg-[#262624] border border-neonMagenta/40 hover:border-goldYellow text-slate-200 hover:text-white transition-all" title="Compartir">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="share-2" class="lucide lucide-share-2 w-4 h-4"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+              </button>
+              <button onclick="simulateAction('anotacion')" class="p-3 rounded-xl bg-[#262624] border border-neonMagenta/40 hover:border-intensePink text-slate-200 hover:text-white transition-all" title="Calificación Anónima">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-goldYellow"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+              </button>
+            </div>
+
+            <!-- Alerta informativa de privacidad -->
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 bg-black/40 p-2.5 rounded-xl border border-white/5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" class="lucide lucide-info w-4 h-4 text-coralAccent shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+              <span>Garantía de privacidad: evaluaciones agregadas anónimas sin rastreo de asistentes.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- FOOTER ESTILIZADO -->
+    <footer class="w-full mt-auto border-t border-[#D930BD]/20 bg-[#262624]/95 py-6 px-6 text-xs text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-6 h-6 rounded-lg bg-gradient-to-tr from-intensePink to-coralAccent flex items-center justify-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" class="lucide lucide-moon w-3.5 h-3.5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </div>
+          <span class="font-vaporwave-subtle text-sm text-white">NOCTURNA GUIDES</span>
+          <span>© 2025 • Catálogo Curado de Vida Nocturna. Privacidad garantizada sin imágenes de personas.</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="javascript:void(0)" class="hover:text-goldYellow transition-colors">Privacidad Anónima</a>
+          <a href="javascript:void(0)" class="hover:text-neonMagenta transition-colors">Criterios de Calificación</a>
+          <a href="javascript:void(0)" class="hover:text-intensePink transition-colors">Sugerir Nuevo Spot</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 liquid-glass border-intensePink px-5 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold text-white shadow-2xl">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" class="lucide lucide-check-circle w-4 h-4 text-goldYellow"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
+    <span id="toast-text">Acción ejecutada</span>
+  </div>
+
+  <!-- DATA & JAVASCRIPT LOGIC -->
+  <script>
+    // Base de datos de Spots Nocturnos respetando privacidad y estética arquitectónica
+    const nightlifeSpots = [
+      {
+        id: "aetheria",
+        title: "Aetheria Cyber Lounge",
+        category: "Bares",
+        categoryLabel: "Cocktail Bar & Speakeasy",
+        type: "Speakeasy Subterráneo & Lounge",
+        price: "$$$",
+        rating: 4.9,
+        reviewsCount: 384,
+        location: "Zona Centro Histórico",
+        address: "Callejón de las Luces 402, Nivel -1",
+        schedule: "Miércoles a Domingo • 20:00 a 04:00",
+        description: "Aetheria se oculta tras una fachada sobria e industrial. Al cruzar el umbral, se despliega un sanctum nocturno iluminado por halos de neón magenta y cian, con una propuesta de coctelería de autor infusionada en frío y sutiles sesiones de deep house. Es el refugio predilecto para iniciar la noche con misticismo y sofisticación.",
+        vibe: "Luces de neón magenta, coctelería molecular, cabina DJ cyberpunk y techos abovedados de vidrio translúcido.",
+        tags: ["Coctelería Molecular", "Entrada Secreta", "Live Synth & Ambient", "Liquid Glass Bar", "Mixología de Autor"],
+        images: [
+          "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "vortex",
+        title: "Vortex Skyline Club",
+        category: "Clubs",
+        categoryLabel: "Club & Terraza Panorámica",
+        type: "High-Rise Club & Rooftop",
+        price: "$$$$",
+        rating: 4.8,
+        reviewsCount: 512,
+        location: "Distrito Financiero",
+        address: "Avenida Las Torres 1840, Piso 32",
+        schedule: "Jueves a Sábado • 22:30 a 06:00",
+        description: "Ubicado en el piso 32 con una panorámica inigualable de la ciudad nocturna, Vortex es la meca del sonido techno melódico y house progresivo. Su sistema acústico suspendido en 360 grados y su piso de vidrio reforzado ofrecen una sensación de ingravidez entre rascacielos iluminados.",
+        vibe: "Luces estroboscópicas sincronizadas, vista de 360 grados, sonido Funktion-One y barras en isla con perfiles neón.",
+        tags: ["Vista Panorámica", "Sistema Funktion-One", "Line-up Internacional", "Zona VIP Elevada", "Terraza Abierta"],
+        images: [
+          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "velvet",
+        title: "Velvet Jazz & Vinoteca",
+        category: "Bares",
+        categoryLabel: "Vinoteca & Jazz Acústico",
+        type: "Boutique Wine Bar & Jazz",
+        price: "$$$",
+        rating: 4.7,
+        reviewsCount: 245,
+        location: "Distrito Bohemio",
+        address: "Paseo de los Sauces 77",
+        schedule: "Martes a Domingo • 19:00 a 02:30",
+        description: "Una experiencia para deleitarse con maridajes de vinos boutique internacionales y tapas de autor. Cada noche, ensambles en vivo de jazz suave y soul tocan en un escenario semicircular rodeado de paneles acústicos de nogal y mesas bajas con velas aromáticas.",
+        vibe: "Iluminación ámbar tenue, copas de cristal soplado, jazz acústico en vivo y atmósfera íntima.",
+        tags: ["Cava Climatizada", "Música Jazz en Vivo", "Sommelier Permanente", "Tapas Gourmet", "Acústica Impecable"],
+        images: [
+          "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "neon-warehouse",
+        title: "Neon Underground",
+        category: "Clubs",
+        categoryLabel: "Warehouse Industrial",
+        type: "Espacio de Música Electrónica",
+        price: "$$",
+        rating: 4.6,
+        reviewsCount: 430,
+        location: "Dársena del Puerto",
+        address: "Muelle 4, Galpón B",
+        schedule: "Viernes & Sábado • 23:30 a 07:00",
+        description: "Un templo de la música electrónica underground instalado en un antiguo almacén portuario restaurado. Vigas de hierro a la vista, muros de ladrillo bruto y una imponente instalación de lásers volumétricos que transforman la pista en un caleidoscopio sonoro inmersivo.",
+        vibe: "Vanguardia berlinesa, mapping láser, bajos profundos y estética rave industrial sofisticada.",
+        tags: ["Arte Lumínico", "Láseres Volumétricos", "Estética Industrial", "Cervezas Artesanales", "Rave Seguro"],
+        images: [
+          "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "solarium-rooftop",
+        title: "Solarium Botanical Sky",
+        category: "Rooftops",
+        categoryLabel: "Rooftop Garden & Dining",
+        type: "Jardín Botánico en Altura",
+        price: "$$$$",
+        rating: 4.9,
+        reviewsCount: 620,
+        location: "Paseo de la Bahía",
+        address: "Bulevar Marítimo 102, Terraza 14",
+        schedule: "Miércoles a Domingo • 18:30 a 03:00",
+        description: "Un oasis botánico suspendido sobre el océano. Diseñado con invernaderos geodésicos transparentes climatizados, vegetación tropical y una carta de mixología inspirada en flores exóticas y destilados añejados. Ideal para disfrutar el atardecer y prolongar la velada bajo las estrellas.",
+        vibe: "Plantas colgantes iluminadas con neón ámbar y rosa, coctelería botánica y brisa marina.",
+        tags: ["Invernadero Geodésico", "Vistas al Mar", "Cocina Nikkei", "Sunset Sessions", "Ambiente Romántico"],
+        images: [
+          "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "chronos-show",
+        title: "Chronos Cabaret & Shows",
+        category: "Eventos",
+        categoryLabel: "Teatro Inmersivo & Cena",
+        type: "Espectáculo Nocturno & Gastro",
+        price: "$$$$",
+        rating: 4.8,
+        reviewsCount: 310,
+        location: "Avenida de los Teatros",
+        address: "Av. Central 910",
+        schedule: "Jueves a Domingo • 21:00 a 03:30",
+        description: "Cena espectáculo de alta gama inspirada en los cabarets de vanguardia de los años 20 combinada con escenografía de video mapping y acrobacia aérea. Una experiencia multisensorial donde cada plato acompaña un acto teatral en un formato de mesa interactivo.",
+        vibe: "Glamour art déco reinventado con luces LED neón, cortinas de terciopelo y performances envolventes.",
+        tags: ["Cena Espectáculo", "Acrobacia & Teatro", "Menú de 4 Tiempos", "Dress Code Elegante", "Entradas Limitadas"],
+        images: [
+          "https://images.unsplash.com/photo-1469488865564-c2de10f69f96?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ];
+
+    let currentCategory = "Todos";
+    let searchQuery = "";
+    let activeSpot = nightlifeSpots[0];
+
+    // Renderizar catálogo horizontal continuo
+    function renderCatalog() {
+      const container = document.getElementById('catalog-container');
+      const filtered = nightlifeSpots.filter(spot => {
+        const matchesCategory = currentCategory === "Todos" || spot.category === currentCategory;
+        const matchesSearch = spot.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              spot.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              spot.categoryLabel.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              spot.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="w-full py-16 text-center liquid-glass rounded-2xl border-neonMagenta/20">
+            <i class="w-10 h-10 text-slate-500 mx-auto mb-3" data-lucide="compass"></i>
+            <h4 class="text-base font-semibold text-slate-200">No encontramos lugares con esos filtros</h4>
+            <p class="text-xs text-slate-400 mt-1">Intenta seleccionar otra categoría o cambiar tu término de búsqueda.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = filtered.map(spot => `
+        <div onclick="openDetail('${spot.id}')" 
+             class="liquid-glass-card rounded-2xl w-[320px] md:w-[350px] shrink-0 cursor-pointer overflow-hidden p-3.5 flex flex-col justify-between group select-none">
+          <div>
+            <!-- Imagen con badge y efecto Liquid Glass -->
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-3.5 bg-black/40">
+              <img src="${spot.images[0]}" alt="${spot.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#262624] via-transparent to-black/20"></div>
+              
+              <div class="absolute top-2.5 left-2.5">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coralAccent/90 text-white backdrop-blur-sm shadow-md">
+                  ${spot.categoryLabel}
+                </span>
+              </div>
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/70 border border-goldYellow/50 text-goldYellow backdrop-blur-sm">
+                  ${spot.price}
+                </span>
+              </div>
+              
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 bg-[#262624]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-goldYellow/40">
+                <i class="w-3.5 h-3.5 fill-goldYellow text-goldYellow" data-lucide="star"></i>
+                <span class="text-xs font-bold text-white">${spot.rating}</span>
+                <span class="text-[10px] text-slate-400 font-normal">(${spot.reviewsCount})</span>
+              </div>
+            </div>
+
+            <!-- Nombre con tipografía 3D de la imagen en tamaño proporcional armónico -->
+            <h3 class="font-vaporwave-subtle text-xl text-white group-hover:text-goldYellow transition-colors line-clamp-1 mb-1.5">
+              ${spot.title}
+            </h3>
+            
+            <!-- Ubicación -->
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 mb-2">
+              <i class="w-3.5 h-3.5 text-intensePink shrink-0" data-lucide="map-pin"></i>
+              <span class="truncate">${spot.location}</span>
+            </div>
+
+            <!-- Resumen breve -->
+            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+              ${spot.description}
+            </p>
+          </div>
+
+          <!-- Footer de Tarjeta: Horario y CTA -->
+          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+              <i class="w-3 h-3 text-neonMagenta" data-lucide="clock"></i>
+              ${spot.schedule.split('•')[0]}
+            </span>
+            <span class="font-bold text-intensePink group-hover:text-coralAccent inline-flex items-center gap-1 transition-colors">
+              Ver experiencia <i class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" data-lucide="chevron-right"></i>
+            </span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('spots-count-badge').textContent = `${filtered.length} Spots`;
+      document.getElementById('spots-count-footer').textContent = `${filtered.length} experiencias disponibles`;
+      lucide.createIcons();
+    }
+
+    // Scroll manual del contenedor horizontal
+    function scrollCatalog(direction) {
+      const container = document.getElementById('catalog-container');
+      const scrollAmount = 370;
+      container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+
+    // Filtro por categoría
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('bg-intensePink', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-300');
+      });
+      const activeBtn = document.getElementById(`filter-btn-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-intensePink', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-300');
+      }
+      renderCatalog();
+    }
+
+    // Búsqueda en tiempo real
+    function handleSearch(val) {
+      searchQuery = val;
+      renderCatalog();
+    }
+
+    // ABRIR VISTA DETALLE AL HACER CLIC EN CUALQUIER TARJETA
+    function openDetail(spotId) {
+      const spot = nightlifeSpots.find(s => s.id === spotId);
+      if (!spot) return;
+      activeSpot = spot;
+
+      // Inyectar datos en el panel izquierdo (Galería)
+      document.getElementById('detail-main-img').src = spot.images[0];
+      document.getElementById('detail-category-badge').textContent = spot.categoryLabel;
+      document.getElementById('detail-price-badge').textContent = spot.price;
+      document.getElementById('detail-img-caption').textContent = `${spot.title} • Vista Inmersiva`;
+      document.getElementById('detail-breadcrumb').textContent = spot.title;
+
+      // Miniaturas secundarias
+      const thumbsContainer = document.getElementById('detail-gallery-thumbs');
+      thumbsContainer.innerHTML = spot.images.map((imgUrl, idx) => `
+        <div onclick="switchDetailImage('${imgUrl}', this)" 
+             class="h-20 rounded-xl overflow-hidden cursor-pointer border-2 transition-all ${idx === 0 ? 'border-intensePink ring-2 ring-neonMagenta/50' : 'border-white/10 opacity-70 hover:opacity-100'}">
+          <img src="${imgUrl}" alt="Toma ${idx + 1}" class="w-full h-full object-cover"/>
+        </div>
+      `).join('');
+
+      // Inyectar datos en el panel derecho (Información)
+      document.getElementById('detail-title').textContent = spot.title;
+      document.getElementById('detail-type').textContent = spot.type;
+      document.getElementById('detail-rating').textContent = spot.rating;
+      document.getElementById('detail-reviews').textContent = `(${spot.reviewsCount} reseñas verificadas)`;
+      document.getElementById('detail-location').textContent = spot.location;
+      document.getElementById('detail-address').textContent = spot.address;
+      document.getElementById('detail-schedule').textContent = spot.schedule;
+      document.getElementById('detail-description').textContent = spot.description;
+      document.getElementById('detail-vibe').textContent = `"${spot.vibe}"`;
+
+      // Tags
+      const tagsContainer = document.getElementById('detail-tags');
+      tagsContainer.innerHTML = spot.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded-lg bg-[#262624]/90 border border-neonMagenta/40 text-[11px] font-semibold text-slate-200">
+          # ${tag}
+        </span>
+      `).join('');
+
+      // Conmutar pantallas: Ocultar catálogo, mostrar detalle
+      document.getElementById('catalog-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // Cambiar imagen principal desde la galería secundaria
+    function switchDetailImage(url, el) {
+      document.getElementById('detail-main-img').src = url;
+      document.querySelectorAll('#detail-gallery-thumbs > div').forEach(d => {
+        d.className = 'h-20 rounded-xl overflow-hidden cursor-pointer border-2 transition-all border-white/10 opacity-70 hover:opacity-100';
+      });
+      el.className = 'h-20 rounded-xl overflow-hidden cursor-pointer border-2 transition-all border-intensePink ring-2 ring-neonMagenta/50 scale-105';
+    }
+
+    // Retorno al Catálogo Principal
+    function backToCatalog() {
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('catalog-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toast de simulación para interacción
+    function simulateAction(type) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      if (type === 'guardar') toastText.textContent = `¡${activeSpot.title} guardado en tus favoritos!`;
+      if (type === 'compartir') toastText.textContent = `Enlace anónimo de ${activeSpot.title} copiado al portapapeles`;
+      if (type === 'anotacion') toastText.textContent = `Formulario de reseña anónima habilitado`;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // Inicialización al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+    });
+  </script>
+
+
+
+</body></html>
